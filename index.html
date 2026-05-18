@@ -26,8 +26,8 @@
   <meta property="twitter:image" content="https://mkspoliklinik.com/assets/og-image.jpg" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -76,7 +76,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
@@ -89,11 +89,11 @@
         <span class="nav-logo-text">MKS</span>
       </a>
       <ul class="nav-links">
-        <li><a href="/" class="active">Ana Sayfa</a></li>
-        <li><a href="/hakkimizda">Hakkımızda</a></li>
-        <li><a href="/tedaviler">Tedaviler</a></li>
-        <li><a href="/ekibimiz">Ekibimiz</a></li>
-        <li><a href="/iletisim">İletişim</a></li>
+        <li><a href="index.html" class="active">Ana Sayfa</a></li>
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="tedaviler.html">Tedaviler</a></li>
+        <li><a href="ekibimiz.html">Ekibimiz</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
       </ul>
       <a href="https://wa.me/905335752377" class="nav-cta" target="_blank">
         <span class="nav-cta-label">Randevu Al</span>
@@ -106,11 +106,11 @@
   </nav>
   <div class="nav-mobile-overlay" id="mobileOverlay"></div>
   <div class="nav-mobile-menu" id="mobileMenu">
-    <a href="/" class="active">Ana Sayfa</a>
-    <a href="/hakkimizda">Hakkımızda</a>
-    <a href="/tedaviler">Tedaviler</a>
-    <a href="/ekibimiz">Ekibimiz</a>
-    <a href="/iletisim">İletişim</a>
+    <a href="index.html" class="active">Ana Sayfa</a>
+    <a href="hakkimizda.html">Hakkımızda</a>
+    <a href="tedaviler.html">Tedaviler</a>
+    <a href="ekibimiz.html">Ekibimiz</a>
+    <a href="iletisim.html">İletişim</a>
     <div class="nav-mobile-divider"></div>
     <a href="https://wa.me/905335752377" class="nav-mobile-cta" target="_blank">
       <span>Randevu Al</span>
@@ -182,6 +182,53 @@
           <div class="sc-avatar">F</div>
         </div>
         <p class="sc-quote">"Hayatımda gittiğim en iyi klinik!"<br><strong>— Ayşe K.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INFOBAR / SCROLLING TICKER ───────────────────── -->
+  <div class="marquee-ticker">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>Özel MKS Ağız ve Diş Sağlığı Polikliniği</span>
+        <span class="star">★</span>
+        <span>İmplant Tedavisi</span>
+        <span class="star">★</span>
+        <span>Estetik Diş Hekimliği</span>
+        <span class="star">★</span>
+        <span>Ortodonti (Tel Tedavisi)</span>
+        <span class="star">★</span>
+        <span>Gülüş Tasarımı</span>
+        <span class="star">★</span>
+        <span>Zirkonyum Diş Kaplama</span>
+        <span class="star">★</span>
+        <span>Çocuk Diş Hekimliği (Pedodonti)</span>
+        <span class="star">★</span>
+        <span>Diş Eti Tedavileri</span>
+        <span class="star">★</span>
+        <span>Diş Beyazlatma (Bleaching)</span>
+        <span class="star">★</span>
+      </div>
+      <!-- Duplicate content for infinite seamless looping -->
+      <div class="marquee-content" aria-hidden="true">
+        <span>Özel MKS Ağız ve Diş Sağlığı Polikliniği</span>
+        <span class="star">★</span>
+        <span>İmplant Tedavisi</span>
+        <span class="star">★</span>
+        <span>Estetik Diş Hekimliği</span>
+        <span class="star">★</span>
+        <span>Ortodonti (Tel Tedavisi)</span>
+        <span class="star">★</span>
+        <span>Gülüş Tasarımı</span>
+        <span class="star">★</span>
+        <span>Zirkonyum Diş Kaplama</span>
+        <span class="star">★</span>
+        <span>Çocuk Diş Hekimliği (Pedodonti)</span>
+        <span class="star">★</span>
+        <span>Diş Eti Tedavileri</span>
+        <span class="star">★</span>
+        <span>Diş Beyazlatma (Bleaching)</span>
+        <span class="star">★</span>
       </div>
     </div>
   </div>
@@ -457,22 +504,22 @@
   </style>
 
   <script>
-    document.addEventListener('DOMContentLoaded', async () => {
+    document.addEventListener('DOMContentLoaded', () => {
       try {
-        const res = await fetch('http://localhost:3001/api/cases?limit=10');
-        const data = await res.json();
+        const data = window.CASES || [];
         const grid = document.getElementById('casesGrid');
         grid.innerHTML = '';
 
-        if (!data.cases || data.cases.length === 0) {
+        if (data.length === 0) {
           grid.innerHTML = '<p style="text-align:center; color:var(--muted); width: 100%;">Henüz vaka eklenmedi.</p>';
           return;
         }
 
-        data.cases.forEach(c => {
-          let bImg = c.before_img; let aImg = c.after_img;
-          if (bImg && bImg.startsWith('/')) bImg = 'http://localhost:3001' + bImg;
-          if (aImg && aImg.startsWith('/')) aImg = 'http://localhost:3001' + aImg;
+        const limitedCases = data.slice(0, 10);
+
+        limitedCases.forEach(c => {
+          let bImg = c.before_img; 
+          let aImg = c.after_img;
 
           grid.innerHTML += `
             <div class="case-card" style="flex: 0 0 calc(33.333% - 22px); min-width: 320px; scroll-snap-align: start; background:var(--white); border-radius:16px; overflow:hidden; box-shadow:var(--sh); padding:16px; transition:transform 0.3s ease;">
@@ -551,7 +598,7 @@
           <span class="section-label"># DİŞ SAĞLIĞI</span>
           <h2 class="blog-title">Kliniğimizden ipuçları,<br>haberler ve bilgiler</h2>
         </div>
-        <a href="/blog" class="btn-outline">
+        <a href="blog.html" class="btn-outline">
           <span class="btn-outline-label">Tüm Yazıları Gör</span>
           <div class="btn-outline-circle">↗</div>
         </a>
@@ -563,26 +610,26 @@
   </section>
 
   <script>
-    document.addEventListener('DOMContentLoaded', async () => {
+    document.addEventListener('DOMContentLoaded', () => {
       try {
-        const res = await fetch('http://localhost:3001/api/blog?limit=4');
-        const data = await res.json();
+        const posts = window.BLOGS || [];
         const grid = document.getElementById('homeBlogGrid');
         grid.innerHTML = '';
 
-        if (!data.posts || data.posts.length === 0) {
+        if (posts.length === 0) {
           grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--muted);">Henüz blog yazısı bulunmamaktadır.</p>';
           return;
         }
 
-        data.posts.forEach((post, index) => {
+        const limitedPosts = posts.slice(0, 4);
+
+        limitedPosts.forEach((post, index) => {
           const delay = index * 100;
           const date = new Date(post.created_at).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
           let img = post.cover_image ? post.cover_image : 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=400&q=85';
-          if (img && img.startsWith('/')) img = 'http://localhost:3001' + img;
 
           grid.innerHTML += `
-            <article class="blog-card" data-rev-delay="${delay}" style="cursor:pointer; opacity:1; transform:none;" onclick="window.location.href='/blog-detay?slug=${post.slug}'">
+            <article class="blog-card" data-rev-delay="${delay}" style="cursor:pointer; opacity:1; transform:none;" onclick="window.location.href='blog-detay.html?slug=${post.slug}'">
               <img class="blog-thumb" src="${img}" alt="${post.title}" />
               <div class="blog-content">
                 <span class="blog-date">${date}</span>
@@ -697,7 +744,7 @@
 
         <!-- Col 1: Logo + Adres -->
         <div class="footer-col-brand">
-          <a href="/" class="footer-logo">
+          <a href="index.html" class="footer-logo">
             <div class="footer-logo-icon">🦷</div>
             <span class="footer-logo-text">MKS</span>
           </a>
@@ -724,14 +771,14 @@
           <p class="footer-col-heading">Hızlı Bağlantılar</p>
           <div class="footer-links-cols">
             <div class="footer-links-col">
-              <a href="/" class="footer-link">Ana Sayfa</a>
-              <a href="/hakkimizda" class="footer-link">Hakkımızda</a>
+              <a href="index.html" class="footer-link">Ana Sayfa</a>
+              <a href="hakkimizda.html" class="footer-link">Hakkımızda</a>
               <a href="https://wa.me/905335752377" class="footer-link" target="_blank">Randevu Al</a>
             </div>
             <div class="footer-links-col">
-              <a href="/tedaviler" class="footer-link">Tedaviler</a>
-              <a href="/ekibimiz" class="footer-link">Ekibimiz</a>
-              <a href="/iletisim" class="footer-link">İletişim</a>
+              <a href="tedaviler.html" class="footer-link">Tedaviler</a>
+              <a href="ekibimiz.html" class="footer-link">Ekibimiz</a>
+              <a href="iletisim.html" class="footer-link">İletişim</a>
             </div>
           </div>
         </div>
@@ -765,7 +812,8 @@
     </div>
   </footer>
 
-  <script src="/js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
 </body>
 
 </html>
